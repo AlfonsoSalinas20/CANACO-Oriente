@@ -220,7 +220,7 @@ button{cursor:pointer}
 .business{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;cursor:pointer}
 .business:hover{transform:translateY(-4px);box-shadow:0 13px 30px #243b2b12}
 .cover{height:178px;position:relative;background:#dce7df;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .tag{position:absolute;top:13px;left:13px;background:#fffefaed;color:#315b4d;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800}
 .cardbody{padding:18px}
 .cardtitle{display:flex;justify-content:space-between;align-items:start;gap:10px}
@@ -244,12 +244,13 @@ button{cursor:pointer}
 .detail{display:none;max-width:1080px;margin:auto;padding:35px 24px 80px}
 .back{border:0;background:transparent;color:#47705e;font-weight:700;padding:8px 0 22px}
 .detailhero{height:300px;border-radius:17px;overflow:hidden;background:#dce7df}
-.detailhero img{width:100%;height:100%;object-fit:cover}
+.detailhero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .detailtop{display:flex;justify-content:space-between;gap:20px;align-items:start;margin:27px 0}
 .detailtop h1{font:bold 42px var(--site-font-heading);margin:5px 0}
 .detailtop p{color:var(--muted);margin:0}
 .contactbtn{background:var(--site-primary);color:#fff;border:0;padding:13px 18px;border-radius:9px;font-weight:700;text-decoration:none;display:inline-block}
-.detailcols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.detailcols{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.side-stack{display:grid;gap:22px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
 .panel h3{font:bold 22px var(--site-font-heading);margin:0 0 13px}
 .panel p{color:var(--muted);font-size:13px;line-height:1.8}
@@ -257,6 +258,18 @@ button{cursor:pointer}
 .info span{color:var(--muted);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .socials a{color:#315c4b;background:#edf3ed;text-decoration:none;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700}
+
+/* Catálogo muestra dentro del banner/detalle */
+.catalog-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sample-badge{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#7a5b18;background:#fdf1d2;border:1px solid #ecd18e;padding:4px 9px;border-radius:20px}
+.catalog-sub{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.catalog-list{display:grid;gap:10px}
+.catalog-item{border:1px solid var(--line);background:#faf8f2;border-radius:10px;padding:12px 14px}
+.catalog-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.catalog-name{font-size:13px;font-weight:800;color:var(--ink)}
+.catalog-price{font-size:12px;font-weight:800;color:var(--site-primary);white-space:nowrap}
+.catalog-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.catalog-note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);line-height:1.5}
 
 /* ===== HERO + LOGOS GRANDES ===== */
 .hero{
@@ -430,7 +443,6 @@ function makeDemoLogo(index, label) {
   );
 }
 
-// CANACO Chimalhuacán siempre al inicio de la cinta, seguido por los negocios/logos (soporta 100+ elementos)
 const ribbonItems = [
   { name: 'CANACO Chimalhuacán', src: chimalhuacanBadge, featured: true },
   ...Array.from({ length: 105 }, (_, i) => ({
@@ -477,7 +489,6 @@ function buildRibbon() {
     const halfWidth = totalWidth / 2;
     if (halfWidth > 0) {
       ribbon.style.setProperty('--scroll-distance', `${halfWidth}px`);
-      // Velocidad constante (~65 px/s) aunque haya 100+ logos
       const durationSec = Math.max(25, Math.round(halfWidth / 65));
       ribbon.style.setProperty('--ribbon-speed', `${durationSec}s`);
     }
@@ -495,11 +506,122 @@ const art = (bg, accent, kind) => {
 };
 
 const businesses = [
-  { id: 'salinas', name: 'Transporte de Agua Salinas', category: 'Agua y servicios', tag: 'Agua en pipa', desc: 'Suministro y transporte de agua para hogares, purificadoras, comercios y obras.', zone: 'Chimalhuacán y zonas cercanas', phone: '55 7226 1844', wa: '525572261844', email: 'javiersalinas535@gmail.com', social: [['Facebook', 'https://facebook.com/'], ['WhatsApp', 'https://wa.me/525572261844']], kind: 'water', bg: '#d9e9e1', accent: '#5d9888', terms: 'agua pipa pipas suministro transporte agua potable cisterna' },
-  { id: 'norte', name: 'Norte 21 Boutique', category: 'Moda y textiles', tag: 'Ropa por mayoreo', desc: 'Prendas casuales y básicos de temporada para tiendas y emprendedores.', zone: 'Centro, Ciudad de México', phone: '55 4100 2188', wa: '525541002188', email: 'ventas@norte21.demo', social: [['Instagram', 'https://instagram.com/'], ['Facebook', 'https://facebook.com/'], ['WhatsApp', 'https://wa.me/525541002188']], kind: 'clothes', bg: '#eee0d0', accent: '#b87558', terms: 'ropa mayoreo menudeo boutique prendas moda vestidos playeras' },
-  { id: 'telar', name: 'El Telar de Casa', category: 'Moda y textiles', tag: 'Telas y textiles', desc: 'Variedad de telas por metro y por rollo: algodón, lino, mezclilla y más.', zone: 'La Merced, Ciudad de México', phone: '55 3098 4412', wa: '525530984412', email: 'hola@eltelar.demo', social: [['Instagram', 'https://instagram.com/'], ['WhatsApp', 'https://wa.me/525530984412']], kind: 'fabric', bg: '#e8e0d3', accent: '#9a6b79', terms: 'telas textiles tela por mayoreo algodón lino mezclilla rollos' },
-  { id: 'casa', name: 'Casa Nativa', category: 'Hogar', tag: 'Decoración y hogar', desc: 'Accesorios, macetas y piezas decorativas para darle personalidad a tus espacios.', zone: 'Nezahualcóyotl, Estado de México', phone: '55 6712 9033', wa: '525567129033', email: 'hola@casanativa.demo', social: [['Instagram', 'https://instagram.com/'], ['Pinterest', 'https://pinterest.com/'], ['WhatsApp', 'https://wa.me/525567129033']], kind: 'home', bg: '#e3e9df', accent: '#829a78', terms: 'hogar casa decoración macetas muebles accesorios plantas' },
-  { id: 'mercado', name: 'La Cosecha Mercado', category: 'Alimentos', tag: 'Frutas y verduras', desc: 'Frutas, verduras frescas y canastas de temporada para familias y negocios.', zone: 'Iztacalco, Ciudad de México', phone: '55 8240 1176', wa: '525582401176', email: 'pedidos@lacosecha.demo', social: [['Facebook', 'https://facebook.com/'], ['WhatsApp', 'https://wa.me/525582401176']], kind: 'food', bg: '#efe7ce', accent: '#d28a42', terms: 'alimentos frutas verduras abarrotes mercado canastas' }
+  {
+    id: 'salinas',
+    name: 'Transporte de Agua Salinas',
+    category: 'Agua y servicios',
+    tag: 'Agua en pipa',
+    desc: 'Suministro y transporte de agua para hogares, purificadoras, comercios y obras.',
+    zone: 'Chimalhuacán y zonas cercanas',
+    phone: '55 7226 1844',
+    wa: '525572261844',
+    email: 'javiersalinas535@gmail.com',
+    social: [['Facebook', 'https://facebook.com/'], ['WhatsApp', 'https://wa.me/525572261844']],
+    image: 'pipassalinas.jpg',
+    kind: 'water',
+    bg: '#d9e9e1',
+    accent: '#5d9888',
+    terms: 'agua pipa pipas suministro transporte agua potable cisterna salinas catalogo muestra',
+    catalogIntro: 'Catálogo muestra de servicios de abastecimiento y entrega programada.',
+    catalogItems: [
+      { name: 'Pipa de agua doméstica', price: 'Consultar tarifa', meta: 'Entrega directa a domicilio · Chimalhuacán y alrededores' },
+      { name: 'Suministro para comercios y obras', price: 'Por volumen', meta: 'Atención continua · Cisternas y depósitos' }
+    ]
+  },
+  {
+    id: 'norte',
+    name: 'CREACIONES SIHERAD S.A. DE C.V.',
+    category: 'Moda y textiles',
+    tag: 'Ropa interior · 100% Algodón',
+    desc: 'Empresa dedicada a fabricar ropa interior para toda la familia. Prendas 100% algodón.',
+    zone: 'Chimalhuacán y zonas cercanas · Envíos foráneos por paquetería',
+    phone: '55 5851 9292 / 55 5044 8686',
+    wa: '525566800104',
+    email: 'cresiherad@yahoo.com.mx',
+    social: [
+      ['WhatsApp (55 6680 0104)', 'https://wa.me/525566800104'],
+      ['Enviar correo', 'mailto:cresiherad@yahoo.com.mx']
+    ],
+    image: 'logo-cedillos.jpg',
+    kind: 'clothes',
+    bg: '#eee0d0',
+    accent: '#b87558',
+    terms: 'creaciones siherad cedillos ropa interior familia 100 algodon mayoreo menudeo chimalhuacan paqueteria catalogo muestra docena pantaleta bikini biker',
+    catalogIntro: 'Catálogo muestra (precios por docena · Catálogo 2026):',
+    catalogItems: [
+      { name: 'Pantaleta para niña (Mod. Caricatura)', price: '$59.00 – $82.00 / docena', meta: 'Tallas: 0-0, 1-3, 3-5, 4-6, 8-10, 12-14 · Colores: rosa, melón, verde, paja y azul' },
+      { name: 'Bikini para niño (Mod. Letrerito tela obscura)', price: '$61.00 – $96.00 / docena', meta: 'Tallas: 0-0 a 12-14 · Colores firmes · Variación de colores' },
+      { name: 'Biker para niño (Normal / Bragueta tela obscura)', price: '$115.00 – $131.00 / docena', meta: 'Tallas: 0-0, 1-3, 3-5, 4-6, 8-10, 12-14 · Colores firmes' },
+      { name: 'Bikini caballero (Mod. 10 ligas letrerito)', price: '$116.00 – $133.00 / docena', meta: 'Tallas: CH, MD, GD y EX · Colores firmes · Tela obscura' },
+      { name: 'Bikini caballero (Mod. 16 ligas letrerito)', price: '$139.00 – $159.00 / docena', meta: 'Tallas: CH, MD, GD y EX · Colores firmes · Tela obscura' },
+      { name: 'Bikini caballero (Mod. Elástico visible)', price: '$168.00 – $189.00 / docena', meta: 'Tallas: CH, MD, GD y EX · Colores firmes · Tela obscura' },
+      { name: 'Biker caballero (Normal / Bragueta tela obscura)', price: '$159.00 – $199.00 / docena', meta: 'Tallas: CH, MD, GD, EX y XL · Colores firmes' },
+      { name: 'Pantaleta para dama (Mod. Lisa c/letrero)', price: '$87.00 – $155.00 / docena', meta: 'Tallas: 34 a 48 · Colores: rosa, melón, paja, verde y lila' }
+    ]
+  },
+  {
+    id: 'telar',
+    name: 'El Telar de Casa',
+    category: 'Moda y textiles',
+    tag: 'Telas y textiles',
+    desc: 'Variedad de telas por metro y por rollo: algodón, lino, mezclilla y más.',
+    zone: 'La Merced, Ciudad de México',
+    phone: '55 3098 4412',
+    wa: '525530984412',
+    email: 'hola@eltelar.demo',
+    social: [['Instagram', 'https://instagram.com/'], ['WhatsApp', 'https://wa.me/525530984412']],
+    kind: 'fabric',
+    bg: '#e8e0d3',
+    accent: '#9a6b79',
+    terms: 'telas textiles tela por mayoreo algodón lino mezclilla rollos catalogo muestra',
+    catalogIntro: 'Catálogo muestra de textiles disponibles por metro o rollo.',
+    catalogItems: [
+      { name: 'Algodón y lino para confección', price: 'Por metro / rollo', meta: 'Variedad de tonos · Ideal para taller y confección' },
+      { name: 'Mezclilla y textiles de temporada', price: 'Mayoreo y menudeo', meta: 'Entrega directa en sucursal o envío acordado' }
+    ]
+  },
+  {
+    id: 'casa',
+    name: 'Casa Nativa',
+    category: 'Hogar',
+    tag: 'Decoración y hogar',
+    desc: 'Accesorios, macetas y piezas decorativas para darle personalidad a tus espacios.',
+    zone: 'Nezahualcóyotl, Estado de México',
+    phone: '55 6712 9033',
+    wa: '525567129033',
+    email: 'hola@casanativa.demo',
+    social: [['Instagram', 'https://instagram.com/'], ['Pinterest', 'https://pinterest.com/'], ['WhatsApp', 'https://wa.me/525567129033']],
+    kind: 'home',
+    bg: '#e3e9df',
+    accent: '#829a78',
+    terms: 'hogar casa decoración macetas muebles accesorios plantas catalogo muestra',
+    catalogIntro: 'Catálogo muestra de artículos decorativos y accesorios para el hogar.',
+    catalogItems: [
+      { name: 'Macetas y piezas decorativas', price: 'Consultar disponibilidad', meta: 'Distintos tamaños y acabados para interior y exterior' },
+      { name: 'Accesorios y detalles de temporada', price: 'Por pieza / lote', meta: 'Atención personalizada vía WhatsApp' }
+    ]
+  },
+  {
+    id: 'mercado',
+    name: 'La Cosecha Mercado',
+    category: 'Alimentos',
+    tag: 'Frutas y verduras',
+    desc: 'Frutas, verduras frescas y canastas de temporada para familias y negocios.',
+    zone: 'Iztacalco, Ciudad de México',
+    phone: '55 8240 1176',
+    wa: '525582401176',
+    email: 'pedidos@lacosecha.demo',
+    social: [['Facebook', 'https://facebook.com/'], ['WhatsApp', 'https://wa.me/525582401176']],
+    kind: 'food',
+    bg: '#efe7ce',
+    accent: '#d28a42',
+    terms: 'alimentos frutas verduras abarrotes mercado canastas catalogo muestra',
+    catalogIntro: 'Catálogo muestra de productos frescos y canastas de temporada.',
+    catalogItems: [
+      { name: 'Canastas de frutas y verduras de temporada', price: 'Según presentación', meta: 'Selección fresca para hogar y cocina' },
+      { name: 'Abasto para negocios y comedores', price: 'Precio de mayoreo', meta: 'Pedidos anticipados por teléfono o WhatsApp' }
+    ]
+  }
 ];
 
 let activeCategory = 'Todos';
@@ -516,7 +638,7 @@ function render() {
   grid.innerHTML = list.map((b) => `
     <article class="business" onclick="openBusiness('${b.id}')">
       <div class="cover">
-        <img src="${art(b.bg, b.accent, b.kind)}" alt="Ilustración de ${b.tag}">
+        <img src="${b.image ? b.image : art(b.bg, b.accent, b.kind)}" alt="Imagen de ${b.name}">
         <span class="tag">${b.tag}</span>
       </div>
       <div class="cardbody">
@@ -564,6 +686,31 @@ document.querySelectorAll('.filter').forEach((btn) => {
   });
 });
 
+function renderCatalogSection(b) {
+  const items = Array.isArray(b.catalogItems) ? b.catalogItems : [];
+  return `
+    <section class="panel" id="catalogo-muestra">
+      <div class="catalog-header">
+        <h3 style="margin:0">Catálogo muestra</h3>
+        <span class="sample-badge">Catálogo muestra</span>
+      </div>
+      <p class="catalog-sub">${b.catalogIntro || 'Selección de muestra de productos y servicios del negocio.'}</p>
+      <div class="catalog-list">
+        ${items.map((item) => `
+          <div class="catalog-item">
+            <div class="catalog-top">
+              <span class="catalog-name">${item.name}</span>
+              <span class="catalog-price">${item.price}</span>
+            </div>
+            <div class="catalog-meta">${item.meta}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="catalog-note">Precios y existencias de carácter demostrativo / catálogo muestra; confirma disponibilidad directa con el negocio.</div>
+    </section>
+  `;
+}
+
 function openBusiness(id) {
   const b = businesses.find((x) => x.id === id);
   if (!b) return;
@@ -572,7 +719,7 @@ function openBusiness(id) {
   const d = document.getElementById('detail');
   d.style.display = 'block';
   document.getElementById('detailContent').innerHTML = `
-    <div class="detailhero"><img src="${art(b.bg, b.accent, b.kind)}" alt="Imagen ilustrativa de ${b.name}"></div>
+    <div class="detailhero"><img src="${b.image ? b.image : art(b.bg, b.accent, b.kind)}" alt="Imagen ilustrativa de ${b.name}"></div>
     <div class="detailtop">
       <div>
         <div class="kicker">${b.category} · ${b.tag}</div>
@@ -584,20 +731,23 @@ function openBusiness(id) {
     <div class="detailcols">
       <section class="panel">
         <h3>Acerca del negocio</h3>
-        <p>${b.desc} Este perfil es un ejemplo de cómo cada comercio puede presentar sus productos y servicios dentro del directorio, para que nuevos clientes conozcan su oferta y puedan comunicarse directamente.</p>
-        <h3 style="margin-top:25px">Encuéntranos</h3>
+        <p>${b.desc}</p>
+        <h3 style="margin-top:25px">Formas de envío y cobertura</h3>
         <p>⌖ ${b.zone}</p>
       </section>
-      <aside class="panel">
-        <h3>Información de contacto</h3>
-        <div class="info">
-          <div><span>Teléfono</span>${b.phone}</div>
-          <div><span>Correo electrónico</span>${b.email}</div>
-          <div><span>Ubicación / cobertura</span>${b.zone}</div>
-        </div>
-        <h3 style="margin-top:25px">Redes y contacto</h3>
-        <div class="socials">${b.social.map((s) => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('')}</div>
-      </aside>
+      <div class="side-stack">
+        <aside class="panel">
+          <h3>Información de contacto</h3>
+          <div class="info">
+            <div><span>Teléfono</span>${b.phone}</div>
+            <div><span>Correo electrónico</span>${b.email}</div>
+            <div><span>Ubicación / cobertura</span>${b.zone}</div>
+          </div>
+          <h3 style="margin-top:25px">Redes y contacto</h3>
+          <div class="socials">${b.social.map((s) => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('')}</div>
+        </aside>
+        ${renderCatalogSection(b)}
+      </div>
     </div>
   `;
   window.scrollTo({ top: 0, behavior: 'smooth' });
