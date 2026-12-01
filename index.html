@@ -543,6 +543,7 @@ const businesses = [
       ['Enviar correo', 'mailto:cresiherad@yahoo.com.mx']
     ],
     image: 'logo-cedillos.jpg',
+    pdfUrl: 'catalogo-cedillos-2026.pdf'
     kind: 'clothes',
     bg: '#eee0d0',
     accent: '#b87558',
@@ -707,6 +708,7 @@ function renderCatalogSection(b) {
         `).join('')}
       </div>
       <div class="catalog-note">Precios y existencias de carácter demostrativo / catálogo muestra; confirma disponibilidad directa con el negocio.</div>
+      ${b.pdfUrl ? `<div class="socials" style="margin-top:14px"><a href="${b.pdfUrl}" target="_blank" rel="noopener">Ver catálogo PDF ↗</a></div>` : ''}
     </section>
   `;
 }
