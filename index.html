@@ -543,6 +543,7 @@ const businesses = [
       ['Enviar correo', 'mailto:cresiherad@yahoo.com.mx']
     ],
     image: 'logo-cedillos.jpg',
+    pdfUrl: 'catalogo-cedillos-2026.pdf',
     kind: 'clothes',
     bg: '#eee0d0',
     accent: '#b87558',
@@ -635,25 +636,28 @@ function render() {
     (!q || (`${b.name} ${b.category} ${b.tag} ${b.desc} ${b.terms}`).toLowerCase().includes(q))
   );
 
-  grid.innerHTML = list.map((b) => `
-    <article class="business" onclick="openBusiness('${b.id}')">
-      <div class="cover">
-        <img src="${b.image ? b.image : art(b.bg, b.accent, b.kind)}" alt="Imagen de ${b.name}">
-        <span class="tag">${b.tag}</span>
-      </div>
-      <div class="cardbody">
-        <div class="cardtitle">
-          <h3>${b.name}</h3>
-          <span class="verified">● Muestra</span>
+  grid.innerHTML = list.map((b) => {
+    const fallback = art(b.bg, b.accent, b.kind);
+    return `
+      <article class="business" onclick="openBusiness('${b.id}')">
+        <div class="cover">
+          <img src="${b.image || fallback}" onerror="this.onerror=null;this.src='${fallback}'" alt="Imagen de ${b.name}">
+          <span class="tag">${b.tag}</span>
         </div>
-        <p>${b.desc}</p>
-        <div class="meta">
-          <span>⌖ ${b.zone}</span>
-          <span class="open">Ver negocio ↗</span>
+        <div class="cardbody">
+          <div class="cardtitle">
+            <h3>${b.name}</h3>
+            <span class="verified">● Muestra</span>
+          </div>
+          <p>${b.desc}</p>
+          <div class="meta">
+            <span>⌖ ${b.zone}</span>
+            <span class="open">Ver negocio ↗</span>
+          </div>
         </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 
   document.getElementById('empty').style.display = list.length ? 'none' : 'block';
   document.getElementById('resultCount').textContent = `${list.length} ${list.length === 1 ? 'negocio encontrado' : 'negocios encontrados'}`;
@@ -707,6 +711,7 @@ function renderCatalogSection(b) {
         `).join('')}
       </div>
       <div class="catalog-note">Precios y existencias de carácter demostrativo / catálogo muestra; confirma disponibilidad directa con el negocio.</div>
+      ${b.pdfUrl ? `<div class="socials" style="margin-top:14px"><a href="${b.pdfUrl}" target="_blank" rel="noopener">Ver catálogo PDF ↗</a></div>` : ''}
     </section>
   `;
 }
