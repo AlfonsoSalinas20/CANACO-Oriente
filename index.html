@@ -717,14 +717,31 @@ function renderCatalogSection(b) {
 }
 
 function openBusiness(id) {
+  if (!Array.isArray(businesses)) return;
   const b = businesses.find((x) => x.id === id);
   if (!b) return;
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('hero').style.display = 'none';
-  const d = document.getElementById('detail');
-  d.style.display = 'block';
-  document.getElementById('detailContent').innerHTML = `
-    <div class="detailhero"><img src="${b.image ? b.image : art(b.bg, b.accent, b.kind)}" alt="Imagen ilustrativa de ${b.name}"></div>
+
+  const homeEl = document.getElementById('home');
+  const heroEl = document.getElementById('hero');
+  const detailEl = document.getElementById('detail');
+  const detailContentEl = document.getElementById('detailContent');
+  if (!detailEl || !detailContentEl) return;
+
+  if (homeEl) homeEl.style.display = 'none';
+  if (heroEl) heroEl.style.display = 'none';
+  detailEl.style.display = 'block';
+
+  const fallback = typeof art === 'function' ? art(b.bg, b.accent, b.kind) : '';
+  const heroSrc = b.image || fallback;
+  const socialsHtml = Array.isArray(b.social)
+    ? b.social.map((s) => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('')
+    : '';
+  const catalogHtml = typeof renderCatalogSection === 'function' ? renderCatalogSection(b) : '';
+
+  detailContentEl.innerHTML = `
+    <div class="detailhero">
+      <img src="${heroSrc}" onerror="this.onerror=null;this.src='${fallback}'" alt="Imagen ilustrativa de ${b.name}">
+    </div>
     <div class="detailtop">
       <div>
         <div class="kicker">${b.category} · ${b.tag}</div>
@@ -749,26 +766,44 @@ function openBusiness(id) {
             <div><span>Ubicación / cobertura</span>${b.zone}</div>
           </div>
           <h3 style="margin-top:25px">Redes y contacto</h3>
-          <div class="socials">${b.social.map((s) => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('')}</div>
+          <div class="socials">${socialsHtml}</div>
         </aside>
-        ${renderCatalogSection(b)}
+        ${catalogHtml}
       </div>
     </div>
   `;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  try {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (_) {
+    window.scrollTo(0, 0);
+  }
 }
 
 function showHome() {
-  document.getElementById('detail').style.display = 'none';
-  document.getElementById('home').style.display = 'block';
-  document.getElementById('hero').style.display = 'block';
-  buildRibbon();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const homeEl = document.getElementById('home');
+  const heroEl = document.getElementById('hero');
+  const detailEl = document.getElementById('detail');
+
+  if (detailEl) detailEl.style.display = 'none';
+  if (homeEl) homeEl.style.display = 'block';
+  if (heroEl) heroEl.style.display = 'block';
+
+  if (typeof buildRibbon === 'function') buildRibbon();
+
+  try {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (_) {
+    window.scrollTo(0, 0);
+  }
 }
 
-window.addEventListener('resize', buildRibbon);
-buildRibbon();
-render();
+window.addEventListener('resize', () => {
+  if (typeof buildRibbon === 'function') buildRibbon();
+});
+
+if (typeof buildRibbon === 'function') buildRibbon();
+if (typeof render === 'function') render();
 </script>
 </body>
 </html>
